@@ -1,0 +1,13 @@
+services:
+  tp1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tp1
+    network_mode: host
+    volumes:
+      - ../ros_ws:/workspace/ros_ws
+    environment:
+      - ROS_DOMAIN_ID=1
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    command: bash -c "source /opt/ros/jazzy/setup.bash && bash"

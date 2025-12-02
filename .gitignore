@@ -1,0 +1,38 @@
+# --- General files to ignore ---
+*.pdf
+
+# --- ROS2 / Colcon build directories ---
+build/
+install/
+log/
+
+# --- Python caches ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- ROS2 package metadata caches ---
+*.egg-info/
+*.egg-link
+
+# --- VSCode / IDE / OS files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Python venv if any ---
+venv/
+.env/
+
+# --- Colcon temporary files ---
+.colcon/
+*.log
+latest/
+latest_build/
+
+# --- Backup files ---
+*~
+*.swp
+*.swo
