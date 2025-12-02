@@ -1,7 +1,0 @@
-'sudo chown -R esteban:esteban .'
-
-Créer un package python :
-'ros2 pkg create exo2_broadcasting --build-type ament_python --dependencies rclpy'
-
-Rendre executable :
-'chmod +x <script_name>.sh'
