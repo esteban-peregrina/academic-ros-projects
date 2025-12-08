@@ -12,6 +12,15 @@ Launch MoveIt to set configuration within RViz and send them to Gazebo:
 
 Run teleoperation node: 
 `ros2 run lerobot_teleop so101_teleop`
+
+Run recorder node:
+`ros2 run lerobot_recorder so101_recorder`
+
+Run analyser node:
+`ros2 run lerobot_analyser so101_analyser`
+
+Run player node:
+`ros2 run lerobot_player so101_player`
 ---
 
 ## License

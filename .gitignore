@@ -36,3 +36,7 @@ latest_build/
 *~
 *.swp
 *.swo
+
+# --- Analysis output files ---
+analysis/
+trajectories/

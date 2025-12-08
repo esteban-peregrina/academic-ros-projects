@@ -82,7 +82,7 @@ moveBindings = {
 
 class TeleopNode(Node):
     def __init__(self):
-        super().__init__('teleop_lerobot')
+        super().__init__('lerobot_teleop')
 
         # Arm publisher
         self.arm_pub = self.create_publisher(

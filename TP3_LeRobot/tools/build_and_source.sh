@@ -2,11 +2,11 @@
 # Absolute path to this script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Exercise name = parent directory of the script's parent
-EXERCISE="$(basename "$(dirname "$SCRIPT_DIR")")"
+# TP_DIR name = parent directory of the script's parent
+TP_DIR="$(basename "$(dirname "$SCRIPT_DIR")")"
 
 # Environment name
-ENV_NAME="${EXERCISE}_env"
+ENV_NAME="${TP_DIR}_env"
 
 # Save current conda state and deactivate temporarily
 CONDA_WAS_ACTIVE=false

@@ -3,10 +3,10 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Exercise name = parent directory of the script's parent
-EXERCISE="$(basename "$(dirname "$SCRIPT_DIR")")"
+TP_DIR="$(basename "$(dirname "$SCRIPT_DIR")")"
 
 # Environment name
-ENV_NAME="${EXERCISE}_env"
+ENV_NAME="${TP_DIR}_env"
 
 #  Check if conda environment exists
 if ! conda env list | grep -qE "^\s*$ENV_NAME\s"; then
