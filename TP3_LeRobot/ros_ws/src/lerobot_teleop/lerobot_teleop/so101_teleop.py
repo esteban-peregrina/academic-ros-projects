@@ -106,25 +106,23 @@ class TeleopNode(Node):
         self.arm_positions = [0.0]*5
         self.gripper_position = [0.0]
 
-        # Variation step per keypress
-        self.step = 0.1
-        self.gripper_step = 0.05
-
-        # self.get_logger().info("Téléopération active !")
-        # self.get_logger().info(
-        #     "Bras : a/z/e/r/t: augmenter joint 1-5, q/s/d/f/g: diminuer joint 1-5\n"
-        #     "Pince : o/p: ouvrir/fermer\nx: quitter"
-        # )
-
     # Publish the full arm trajectory
     def send_arm_command(self):
-        msg = JointTrajectory()
-        msg.joint_names = self.arm_joints
+        msg = JointTrajectory() # Message is a trajectory (list of points to follow over time)
+        msg.joint_names = self.arm_joints # ["1","2","3","4","5"]
+        
+        # Create a single trajectory point 
+        # It's a snapshot of the desired position at a given time
+        # Expressed in term of joint positions 
         point = JointTrajectoryPoint()
-        point.positions = self.arm_positions
+        
+        point.positions = self.arm_positions # Desired joint positions
+        
+        # Set time to reach all joint positions
         point.time_from_start.sec = 0
         point.time_from_start.nanosec = 200*1000000  # 200ms
-        msg.points.append(point)
+        
+        msg.points.append(point) # Append the point to the trajectory
         self.arm_pub.publish(msg)
 
     # Publish the gripper trajectory
@@ -165,9 +163,11 @@ def restoreTerminalSettings(old_settings):
 def main():
     settings = saveTerminalSettings()
 
+    # Initialize ROS 2
     rclpy.init()
     node = TeleopNode()
 
+    # Start spinning in a separate thread
     spinner = threading.Thread(target=rclpy.spin, args=(node,))
     spinner.start()
 
@@ -182,13 +182,14 @@ def main():
 
             if key in moveBindings:
                 deltas = moveBindings[key]
+                # Update arm and gripper positions (update the attributes of the node instance)
                 for i in range(5):
                     node.arm_positions[i] += deltas[i]
                 node.gripper_position[0] += deltas[5]
 
                 # Show current positions
-                arm_str = ' '.join([f"{j}:{p:.2f}" for j,p in zip(node.arm_joints,node.arm_positions)])
-                grip_str = f"{node.gripper_joint[0]}:{node.gripper_position[0]:.2f}"
+                arm_str = ' '.join([f"{j}:{p:.2f}" for j,p in zip(node.arm_joints,node.arm_positions)]) # Format arm joint positions
+                grip_str = f"{node.gripper_joint[0]}:{node.gripper_position[0]:.2f}" # Format gripper position
                 print(f"\rArm: {arm_str} | Gripper: {grip_str}     ", end='')
 
             # Publish commands
@@ -198,11 +199,13 @@ def main():
         print(e)
 
     finally:
+        # On exit, go back to initial positions
         node.arm_positions = [0]*5
         node.gripper_position = [0]
         node.send_arm_command()
         node.send_gripper_command()
-
+        
+        # Cleanup
         rclpy.shutdown()
         spinner.join()
         restoreTerminalSettings(settings)
