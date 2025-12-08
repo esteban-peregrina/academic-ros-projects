@@ -1,3 +1,12 @@
+
+`ros2 launch lerobot_description so101_display.launch.py`
+`ros2 launch lerobot_description so101_gazebo.launch.py`
+
+`ros2 launch lerobot_controller so101_controller.launch.py`
+
+`ros2 launch lerobot_moveit so101_moveit.launch.py` 
+
+`ros2 run lerobot_teleop so101_teleop`
 ---
 
 ## License

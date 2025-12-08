@@ -20,11 +20,12 @@ fi
 if conda env list | grep -q "$ENV_NAME"; then
     echo "$ENV_NAME environment already exists!"
 else
-    echo "Creating conda $ENV_NAME environment from ros2_template..."
+    echo "Creating conda $ENV_NAME environment ..."
     # Activate the environment to install packages
     echo "Temporary activation of $ENV_NAME to install packages..."
     # shellcheck disable=SC1091
     source "$(conda info --base)/etc/profile.d/conda.sh"
+    conda create -n "$ENV_NAME" python=3.12
     conda activate "$ENV_NAME"
 
     # List of packages to install
@@ -37,6 +38,7 @@ else
 
     echo "Installing packages: ${PACKAGES[*]}"
     conda install -y -c conda-forge "${PACKAGES[@]}"
+    conda deactivate
 fi
 
 echo "$ENV_NAME environment ready."
