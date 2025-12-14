@@ -31,9 +31,6 @@
 # ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
-# Created on behalf of the ROS 2 Tutorials package
-# by Esteban Peregrina <
-
 import sys
 import threading
 
